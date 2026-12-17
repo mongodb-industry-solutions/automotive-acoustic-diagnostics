@@ -133,6 +133,20 @@ const VehicleModule = ({ vehicleId, setVehicleId }) => {
     fetchVehicleData(vehicleId);
   };
 
+  const batteryFields = {
+    Battery_Temp: 24,
+    Battery_Current: 100,
+    Battery_Status_OK: true,
+  };
+  const startFields = {
+    ...batteryFields,
+    LightsOn: true,
+    Driver_Door_Open: false,
+    Hood_Open: false,
+    Engine_Status: "Running Normally",
+  };
+  const stopFields = { ...startFields, LightsOn: false, Engine_Status: "Engine Off" };
+
   const resetBattery = async () => {
     try {
       const response = await fetch("/api/action/updateOne", {
@@ -155,6 +169,7 @@ const VehicleModule = ({ vehicleId, setVehicleId }) => {
       });
       if (response.ok) {
         console.log("Battery reset successfully");
+        setVehicleData((prev) => ({ ...prev, ...batteryFields }));
       } else {
         console.error("Failed to reset battery");
       }
@@ -188,6 +203,8 @@ const VehicleModule = ({ vehicleId, setVehicleId }) => {
       });
       if (response.ok) {
         console.log("Engine started successfully");
+        // Don't rely solely on the SSE stream to reflect our own action
+        setVehicleData((prev) => ({ ...prev, ...startFields }));
       } else {
         console.error("Failed to start engine");
       }
@@ -221,6 +238,7 @@ const VehicleModule = ({ vehicleId, setVehicleId }) => {
       });
       if (response.ok) {
         console.log("Engine stopped successfully");
+        setVehicleData((prev) => ({ ...prev, ...stopFields }));
       } else {
         console.error("Failed to stop engine");
       }
