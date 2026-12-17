@@ -169,7 +169,7 @@ const VehicleModule = ({ vehicleId, setVehicleId }) => {
       });
       if (response.ok) {
         console.log("Battery reset successfully");
-        setVehicleData((prev) => ({ ...prev, ...batteryFields }));
+        setVehicleData((prev) => (prev?._id === vehicleData._id ? { ...prev, ...batteryFields } : prev));
       } else {
         console.error("Failed to reset battery");
       }
