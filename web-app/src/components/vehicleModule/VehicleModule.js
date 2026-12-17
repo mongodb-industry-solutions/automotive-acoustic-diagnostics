@@ -204,7 +204,7 @@ const VehicleModule = ({ vehicleId, setVehicleId }) => {
       if (response.ok) {
         console.log("Engine started successfully");
         // Don't rely solely on the SSE stream to reflect our own action
-        setVehicleData((prev) => ({ ...prev, ...startFields }));
+        setVehicleData((prev) => (prev?._id === vehicleData._id ? { ...prev, ...startFields } : prev));
       } else {
         console.error("Failed to start engine");
       }
